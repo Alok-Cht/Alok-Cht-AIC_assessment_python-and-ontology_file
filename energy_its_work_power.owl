@@ -1,0 +1,533 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/energy_its#"
+     xml:base="http://www.semanticweb.org/energy_its"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+  <owl:Ontology rdf:about="http://www.semanticweb.org/energy_its"/>
+
+  <!-- =====================
+       Classes
+       ===================== -->
+  <owl:Class rdf:about="#Student"/>
+  <owl:Class rdf:about="#EnergyConcept"/>
+  <owl:Class rdf:about="#Question"/>
+  <owl:Class rdf:about="#Formula"/>
+  <owl:Class rdf:about="#Answer"/>
+  <owl:Class rdf:about="#Material"/>
+  <owl:Class rdf:about="#Hint"/>
+
+  <!-- =====================
+       Object Properties
+       ===================== -->
+  <owl:ObjectProperty rdf:about="#hasQuestion">
+    <rdfs:domain rdf:resource="#EnergyConcept"/>
+    <rdfs:range rdf:resource="#Question"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasFormula">
+    <rdfs:domain rdf:resource="#EnergyConcept"/>
+    <rdfs:range rdf:resource="#Formula"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasAnswer">
+    <rdfs:domain rdf:resource="#Question"/>
+    <rdfs:range rdf:resource="#Answer"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasMaterial">
+    <rdfs:domain rdf:resource="#EnergyConcept"/>
+    <rdfs:range rdf:resource="#Material"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#understandsConcept">
+    <rdfs:domain rdf:resource="#Student"/>
+    <rdfs:range rdf:resource="#EnergyConcept"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#needsRevision">
+    <rdfs:domain rdf:resource="#Student"/>
+    <rdfs:range rdf:resource="#EnergyConcept"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#hasHint">
+    <rdfs:domain rdf:resource="#EnergyConcept"/>
+    <rdfs:range rdf:resource="#Hint"/>
+  </owl:ObjectProperty>
+
+  <!-- =====================
+       Data Properties
+       ===================== -->
+  <owl:DatatypeProperty rdf:about="#studentScore">
+    <rdfs:domain rdf:resource="#Student"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#questionText">
+    <rdfs:domain rdf:resource="#Question"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#formulaExpression">
+    <rdfs:domain rdf:resource="#Formula"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#description">
+    <rdfs:domain rdf:resource="#Material"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#numericValue">
+    <rdfs:domain rdf:resource="#Answer"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+  </owl:DatatypeProperty>
+
+  <owl:DatatypeProperty rdf:about="#hintText">
+    <rdfs:domain rdf:resource="#Hint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <!-- Recommended: makes hint selection easy -->
+  <owl:DatatypeProperty rdf:about="#hintLevel">
+    <rdfs:domain rdf:resource="#Hint"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </owl:DatatypeProperty>
+
+  <!-- =====================
+       Individuals: Concepts
+       ===================== -->
+  <EnergyConcept rdf:about="#Work">
+    <hasFormula rdf:resource="#WorkFormula"/>
+    <hasMaterial rdf:resource="#WorkMaterial"/>
+    <hasHint rdf:resource="#WorkHintLow"/>
+    <hasHint rdf:resource="#WorkHintHigh"/>
+    <hasQuestion rdf:resource="#Work_Q1"/>
+    <hasQuestion rdf:resource="#Work_Q2"/>
+    <hasQuestion rdf:resource="#Work_Q3"/>
+    <hasQuestion rdf:resource="#Work_Q4"/>
+    <hasQuestion rdf:resource="#Work_Q5"/>
+    <hasQuestion rdf:resource="#Work_Q6"/>
+    <hasQuestion rdf:resource="#Work_Q7"/>
+    <hasQuestion rdf:resource="#Work_Q8"/>
+    <hasQuestion rdf:resource="#Work_Q9"/>
+    <hasQuestion rdf:resource="#Work_Q10"/>
+    <hasQuestion rdf:resource="#Work_Q11"/>
+    <hasQuestion rdf:resource="#Work_Q12"/>
+    <hasQuestion rdf:resource="#Work_Q13"/>
+    <hasQuestion rdf:resource="#Work_Q14"/>
+    <hasQuestion rdf:resource="#Work_Q15"/>
+    <hasQuestion rdf:resource="#Work_Q16"/>
+    <hasQuestion rdf:resource="#Work_Q17"/>
+    <hasQuestion rdf:resource="#Work_Q18"/>
+    <hasQuestion rdf:resource="#Work_Q19"/>
+    <hasQuestion rdf:resource="#Work_Q20"/>
+  </EnergyConcept>
+
+  <EnergyConcept rdf:about="#Power">
+    <hasFormula rdf:resource="#PowerFormula"/>
+    <hasMaterial rdf:resource="#PowerMaterial"/>
+    <hasHint rdf:resource="#PowerHintLow"/>
+    <hasHint rdf:resource="#PowerHintHigh"/>
+    <hasQuestion rdf:resource="#Power_Q1"/>
+    <hasQuestion rdf:resource="#Power_Q2"/>
+    <hasQuestion rdf:resource="#Power_Q3"/>
+    <hasQuestion rdf:resource="#Power_Q4"/>
+    <hasQuestion rdf:resource="#Power_Q5"/>
+    <hasQuestion rdf:resource="#Power_Q6"/>
+    <hasQuestion rdf:resource="#Power_Q7"/>
+    <hasQuestion rdf:resource="#Power_Q8"/>
+    <hasQuestion rdf:resource="#Power_Q9"/>
+    <hasQuestion rdf:resource="#Power_Q10"/>
+    <hasQuestion rdf:resource="#Power_Q11"/>
+    <hasQuestion rdf:resource="#Power_Q12"/>
+    <hasQuestion rdf:resource="#Power_Q13"/>
+    <hasQuestion rdf:resource="#Power_Q14"/>
+    <hasQuestion rdf:resource="#Power_Q15"/>
+    <hasQuestion rdf:resource="#Power_Q16"/>
+    <hasQuestion rdf:resource="#Power_Q17"/>
+    <hasQuestion rdf:resource="#Power_Q18"/>
+    <hasQuestion rdf:resource="#Power_Q19"/>
+    <hasQuestion rdf:resource="#Power_Q20"/>
+  </EnergyConcept>
+
+  <!-- =====================
+       Formulas
+       ===================== -->
+  <Formula rdf:about="#WorkFormula">
+    <formulaExpression>W = F × d (or W = m × g × h for lifting)</formulaExpression>
+  </Formula>
+
+  <Formula rdf:about="#PowerFormula">
+    <formulaExpression>P = W / t</formulaExpression>
+  </Formula>
+
+  <!-- =====================
+       Materials
+       ===================== -->
+  <Material rdf:about="#WorkMaterial">
+    <description>Work is done when a force causes displacement. For lifting vertically, work equals m×g×h.</description>
+  </Material>
+
+  <Material rdf:about="#PowerMaterial">
+    <description>Power is the rate of doing work: how fast energy is transferred (Power = Work ÷ Time).</description>
+  </Material>
+
+  <!-- =====================
+       Hints
+       ===================== -->
+  <Hint rdf:about="#WorkHintLow">
+    <hintText>Use W = F × d (or W = m×g×h for lifting). Your answer is lower than expected—check multiplication.</hintText>
+    <hintLevel>low</hintLevel>
+  </Hint>
+
+  <Hint rdf:about="#WorkHintHigh">
+    <hintText>Use W = F × d (or W = m×g×h for lifting). Your answer is higher than expected—re-check numbers/units.</hintText>
+    <hintLevel>high</hintLevel>
+  </Hint>
+
+  <Hint rdf:about="#PowerHintLow">
+    <hintText>Use Power = Work ÷ Time. Your answer is lower than expected—check your division.</hintText>
+    <hintLevel>low</hintLevel>
+  </Hint>
+
+  <Hint rdf:about="#PowerHintHigh">
+    <hintText>Use Power = Work ÷ Time. Your answer is higher than expected—check your division.</hintText>
+    <hintLevel>high</hintLevel>
+  </Hint>
+
+  <Question rdf:about="#Work_Q1">
+    <questionText>A force of 12 N moves an object 5 m. Calculate work done (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A1"/>
+  </Question>
+  <Answer rdf:about="#Work_A1">
+    <numericValue>60</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q2">
+    <questionText>A force of 20 N moves a box 3 m. Find the work done (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A2"/>
+  </Question>
+  <Answer rdf:about="#Work_A2">
+    <numericValue>60</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q3">
+    <questionText>A force of 8 N moves a cart 7 m. Calculate work (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A3"/>
+  </Question>
+  <Answer rdf:about="#Work_A3">
+    <numericValue>56</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q4">
+    <questionText>A force of 15 N moves an object 4 m. Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A4"/>
+  </Question>
+  <Answer rdf:about="#Work_A4">
+    <numericValue>60</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q5">
+    <questionText>A force of 50 N pushes a crate 6 m. Find work (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A5"/>
+  </Question>
+  <Answer rdf:about="#Work_A5">
+    <numericValue>300</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q6">
+    <questionText>A force of 30 N moves a sled 10 m. Calculate work (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A6"/>
+  </Question>
+  <Answer rdf:about="#Work_A6">
+    <numericValue>300</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q7">
+    <questionText>A force of 25 N moves a trolley 2 m. Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A7"/>
+  </Question>
+  <Answer rdf:about="#Work_A7">
+    <numericValue>50</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q8">
+    <questionText>A force of 18 N moves a chair 9 m. Find work (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A8"/>
+  </Question>
+  <Answer rdf:about="#Work_A8">
+    <numericValue>162</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q9">
+    <questionText>A force of 40 N moves an object 1.5 m. Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A9"/>
+  </Question>
+  <Answer rdf:about="#Work_A9">
+    <numericValue>60</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q10">
+    <questionText>A force of 6 N moves a toy 12 m. Calculate work (J).</questionText>
+    <hasAnswer rdf:resource="#Work_A10"/>
+  </Question>
+  <Answer rdf:about="#Work_A10">
+    <numericValue>72</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q11">
+    <questionText>Lift a 10 kg object by 2 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A11"/>
+  </Question>
+  <Answer rdf:about="#Work_A11">
+    <numericValue>196</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q12">
+    <questionText>Lift a 5 kg object by 3 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A12"/>
+  </Question>
+  <Answer rdf:about="#Work_A12">
+    <numericValue>147</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q13">
+    <questionText>Lift a 20 kg object by 1.5 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A13"/>
+  </Question>
+  <Answer rdf:about="#Work_A13">
+    <numericValue>294</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q14">
+    <questionText>Lift a 12 kg bag by 4 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A14"/>
+  </Question>
+  <Answer rdf:about="#Work_A14">
+    <numericValue>470.4</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q15">
+    <questionText>Lift a 8 kg object by 2.5 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A15"/>
+  </Question>
+  <Answer rdf:about="#Work_A15">
+    <numericValue>196</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q16">
+    <questionText>Lift a 50 kg person up 0.8 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A16"/>
+  </Question>
+  <Answer rdf:about="#Work_A16">
+    <numericValue>392</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q17">
+    <questionText>Lift a 2.5 kg book by 1.2 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A17"/>
+  </Question>
+  <Answer rdf:about="#Work_A17">
+    <numericValue>29.4</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q18">
+    <questionText>Lift a 30 kg box by 2 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A18"/>
+  </Question>
+  <Answer rdf:about="#Work_A18">
+    <numericValue>588</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q19">
+    <questionText>Lift a 16 kg bucket by 0.75 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A19"/>
+  </Question>
+  <Answer rdf:about="#Work_A19">
+    <numericValue>117.6</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Work_Q20">
+    <questionText>Lift a 7 kg object by 6 m (g=9.8). Work done (J)?</questionText>
+    <hasAnswer rdf:resource="#Work_A20"/>
+  </Question>
+  <Answer rdf:about="#Work_A20">
+    <numericValue>411.6</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q1">
+    <questionText>If work done is 100 J in 10 s, calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A1"/>
+  </Question>
+  <Answer rdf:about="#Power_A1">
+    <numericValue>10</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q2">
+    <questionText>A machine does 200 J of work in 20 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A2"/>
+  </Question>
+  <Answer rdf:about="#Power_A2">
+    <numericValue>10</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q3">
+    <questionText>50 J of work is done in 5 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A3"/>
+  </Question>
+  <Answer rdf:about="#Power_A3">
+    <numericValue>10</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q4">
+    <questionText>300 J of work is done in 15 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A4"/>
+  </Question>
+  <Answer rdf:about="#Power_A4">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q5">
+    <questionText>600 J of work is done in 30 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A5"/>
+  </Question>
+  <Answer rdf:about="#Power_A5">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q6">
+    <questionText>400 J of work is done in 20 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A6"/>
+  </Question>
+  <Answer rdf:about="#Power_A6">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q7">
+    <questionText>150 J of work is done in 15 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A7"/>
+  </Question>
+  <Answer rdf:about="#Power_A7">
+    <numericValue>10</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q8">
+    <questionText>240 J of work is done in 12 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A8"/>
+  </Question>
+  <Answer rdf:about="#Power_A8">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q9">
+    <questionText>90 J of work is done in 9 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A9"/>
+  </Question>
+  <Answer rdf:about="#Power_A9">
+    <numericValue>10</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q10">
+    <questionText>500 J of work is done in 25 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A10"/>
+  </Question>
+  <Answer rdf:about="#Power_A10">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q11">
+    <questionText>360 J of work is done in 18 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A11"/>
+  </Question>
+  <Answer rdf:about="#Power_A11">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q12">
+    <questionText>220 J of work is done in 11 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A12"/>
+  </Question>
+  <Answer rdf:about="#Power_A12">
+    <numericValue>20</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q13">
+    <questionText>75 J of work is done in 15 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A13"/>
+  </Question>
+  <Answer rdf:about="#Power_A13">
+    <numericValue>5</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q14">
+    <questionText>180 J of work is done in 12 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A14"/>
+  </Question>
+  <Answer rdf:about="#Power_A14">
+    <numericValue>15</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q15">
+    <questionText>270 J of work is done in 9 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A15"/>
+  </Question>
+  <Answer rdf:about="#Power_A15">
+    <numericValue>30</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q16">
+    <questionText>64 J of work is done in 8 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A16"/>
+  </Question>
+  <Answer rdf:about="#Power_A16">
+    <numericValue>8</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q17">
+    <questionText>96 J of work is done in 6 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A17"/>
+  </Question>
+  <Answer rdf:about="#Power_A17">
+    <numericValue>16</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q18">
+    <questionText>144 J of work is done in 18 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A18"/>
+  </Question>
+  <Answer rdf:about="#Power_A18">
+    <numericValue>8</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q19">
+    <questionText>1000 J of work is done in 40 s. Find power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A19"/>
+  </Question>
+  <Answer rdf:about="#Power_A19">
+    <numericValue>25</numericValue>
+  </Answer>
+
+  <Question rdf:about="#Power_Q20">
+    <questionText>525 J of work is done in 21 s. Calculate power (W).</questionText>
+    <hasAnswer rdf:resource="#Power_A20"/>
+  </Question>
+  <Answer rdf:about="#Power_A20">
+    <numericValue>25</numericValue>
+  </Answer>
+
+
+  <!-- =====================
+       Students (optional)
+       ===================== -->
+  <Student rdf:about="#Student_Alex">
+    <studentScore>0</studentScore>
+  </Student>
+
+  <Student rdf:about="#Student_Bob">
+    <studentScore>0</studentScore>
+  </Student>
+
+</rdf:RDF>
